@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Token desain "Violet Dusk" — PT. Sorong Energi Tbk.
+   Latar utama  : ink (#0A0612) dan panel (#150C26)
+   Aksen        : accent (#7B4CE0)
+   Teks         : mist (#EFE9FB) utama, lilac (#C8B8F5) sekunder
+   Emas         : gold (#E9C987) — hanya untuk angka
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-ink: #0a0612;
+  --color-ink-soft: #0f091b;
+  --color-panel: #150c26;
+  --color-panel-high: #1e1436;
+  --color-line: #2a2040;
+  --color-line-strong: #4a3f66;
+  --color-accent: #7b4ce0;
+  --color-accent-bright: #8358e6;
+  --color-lilac: #c8b8f5;
+  --color-mist: #efe9fb;
+  --color-gold: #e9c987;
+  --color-danger: #ffb4ab;
+
+  --font-serif: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-card-in: card-in 0.45s var(--ease-soft) both;
+
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-ink);
+    scroll-behavior: smooth;
+    /* Tinggi navbar sticky, supaya judul section tidak tertutup saat lompat anchor. */
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: clip;
+    background-color: var(--color-ink);
+    color: var(--color-mist);
+    /* Fraunces: sumbu SOFT membuat serif terasa lembut; WONK dimatikan agar tetap tenang. */
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgb(123 76 224 / 0.6);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lilac);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* --- Tipografi ------------------------------------------------------------ */
+
+@utility display-xl {
+  font-family: var(--font-serif);
+  font-weight: 560;
+  font-size: clamp(1.75rem, 0.9rem + 4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@utility display-md {
+  font-family: var(--font-serif);
+  font-weight: 560;
+  font-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.125rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+@utility stat-xl {
+  font-family: var(--font-serif);
+  font-weight: 560;
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-lilac);
+}
+
+/* --- Ilustrasi hero: kilau pantulan di permukaan laut ---------------------- */
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: var(--o, 0.4);
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: calc(var(--o, 0.4) * 0.4);
+    transform: scaleX(0.8);
+  }
+}
+
+.hero-shimmer rect {
+  opacity: var(--o, 0.4);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shimmer 6s ease-in-out infinite;
+}
+
+/* --- Hormati preferensi pengguna yang mengurangi gerak ---------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-shimmer rect {
+    animation: none;
+  }
+}
